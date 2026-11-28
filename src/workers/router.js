@@ -1,6 +1,6 @@
 /* Onde Morar Em SP: routing worker.
  * Loads the transit graph (data/graph.bin.gz, layout in data/graph.json) and answers:
- *   {type:"init", cells:{i,j,grid}}                        -> {type:"ready"}
+ *   {type:"init", base, cells:{i,j,grid}}                  -> {type:"ready"}   (base: URL the data/ folder sits under)
  *   {type:"route", id, dest:{lon,lat}, scenario:"now"|"l6"} -> {type:"times", id, times:Float32Array}
  *   {type:"path", id, cell}                                -> {type:"path", id, path}
  * Times are door-to-door minutes from each grid cell to the destination (see scripts/build_site.py).
@@ -28,9 +28,10 @@ function view(buf, sec) {
   return new T(buf, sec.offset, sec.length);
 }
 
-async function init(cells) {
-  const meta = await (await fetch("data/graph.json")).json();
-  const buf = await fetchMaybeGzip("data/graph.bin.gz");
+async function init(cells, base) {
+  // the bundled worker lives under assets/, so data URLs are resolved against the page, not the script
+  const meta = await (await fetch(new URL("data/graph.json", base))).json();
+  const buf = await fetchMaybeGzip(new URL("data/graph.bin.gz", base));
   const s = meta.sections;
   G = {
     meta, n: meta.nodes, walk: meta.walk_m_per_min,
@@ -168,7 +169,7 @@ function path(c) {
 self.onmessage = async (e) => {
   const m = e.data;
   try {
-    if (m.type === "init") { await init(m.cells); self.postMessage({ type: "ready" }); }
+    if (m.type === "init") { await init(m.cells, m.base); self.postMessage({ type: "ready" }); }
     else if (m.type === "route") {
       const t0 = performance.now();
       const times = route(m.dest, m.scenario);

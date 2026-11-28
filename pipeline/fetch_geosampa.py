@@ -21,7 +21,12 @@ PAGE = 10000  # server caps responses at 10240 features
 LAYERS = {
     "arvore": ("cd_identificador", ["cd_identificador"]),
     "iluminacao_publica": ("cd_identificador_iluminacao_publica", ["cd_identificador_iluminacao_publica", "dc_tipo_iluminacao_publica"]),
-    "classificacao_viaria_cet": ("cd_identificador", ["cd_identificador", "dc_tipo_classificacao_viaria", "nm_logradouro_completo"]),
+    # name parts and house-number ranges feed the street list of the region tool (build_streets.py)
+    "classificacao_viaria_cet": ("cd_identificador", ["cd_identificador", "dc_tipo_classificacao_viaria", "nm_logradouro_completo",
+                                                      "cd_logradouro", "cd_tipo_logradouro", "cd_titulo_logradouro",
+                                                      "cd_preposicao_logradouro", "nm_logradouro",
+                                                      "cd_numero_inicial_par_logradouro", "cd_numero_final_par_logradouro",
+                                                      "cd_numero_inicial_impar_logradouro", "cd_numero_final_impar_logradouro"]),
     "equipamento_feira_livre": ("cd_identificador", ["cd_identificador", "nm_equipamento", "tx_endereco_equipamento", "tx_dia_funcionamento"]),
     "pde_parque_municipal": ("cd_identificador", ["cd_identificador", "nm_parque", "tx_tipo_categoria_parque_unidade_conservacao", "tx_tipo_situacao_projeto"]),
     "GEOSAMPA_v_praca_largo": ("cd_identificador", ["cd_identificador", "categoria", "nome", "area_metro", "bairro"]),

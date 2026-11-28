@@ -5,26 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fontes e método · Onde Morar Em SP</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232a78d6'/%3E%3Cpath d='M16 6l9 8v12h-6v-7h-6v7H7V14z' fill='white'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=2">
-<style>
-  body { background: var(--page); }
-  .doc { max-width: 760px; margin: 0 auto; padding: 20px 18px 60px; background: var(--surface-1); min-height: 100vh; line-height: 1.55; font-size: 15px; }
-  .doc h1 { font-size: 24px; margin: 6px 0 2px; }
-  .doc h2 { font-size: 13px; margin: 28px 0 8px; }
-  .doc p, .doc li { color: var(--text-primary); }
-  .doc ul { padding-left: 20px; }
-  .doc li { margin: 6px 0; }
-  .doc table { font-size: 13.5px; margin: 8px 0; }
-  .doc td, .doc th { vertical-align: top; padding: 7px 6px; }
-  .doc td:first-child { max-width: none; white-space: normal; font-weight: 600; width: 26%; }
-  .doc a { color: var(--accent); }
-  .back { font-size: 14px; text-decoration: none; }
-  .doc .warn { font-size: 14px; }
-  .muted-p { color: var(--text-secondary); font-size: 13px; }
-  .tablewrap { max-height: none; }
-</style>
+<link rel="stylesheet" href="/src/fontes.css">
 </head>
-<body class="viz-root">
+<body>
 <main class="doc">
   <a class="back" href="./">← Voltar ao mapa</a>
   <h1>Fontes, método e limitações</h1>
@@ -86,6 +69,11 @@
     <li><b>Cobertura:</b> só o município de São Paulo. Cidades vizinhas (Osasco, ABC, Guarulhos) ficam de fora porque os dados da Prefeitura cobrem só a capital.</li>
     <li><b>Aluguel:</b> o site não mostra preço médio de aluguel por região. Não existe hoje uma tabela pública e completa por bairro; os índices publicados trazem só a média da cidade e listas dos 10 bairros mais caros. Use "Meus imóveis" para comparar anúncios reais.</li>
   </ul>
+
+  <h2 id="regiao">Analisar uma região</h2>
+  <p>Desenhe uma área no mapa, à mão livre ou marcando os cantos, e o site lista todas as ruas dentro dela, a partir da classificação viária da CET (GeoSampa). Depois de desenhada, a região pode ser ajustada: arraste os cantos, puxe o ponto do meio de uma borda para criar um canto novo ou dê um duplo clique (toque longo no celular) para remover um canto.</p>
+  <p>Cada rua vem com o nome oficial escrito por extenso, o tipo de via e o comprimento dentro da região. Quando a borda corta a rua, o site mostra a numeração só do trecho que fica dentro: a CET publica a numeração do começo e do fim de cada quarteirão, e o número no ponto do corte é estimado proporcionalmente ao longo do quarteirão (em São Paulo a numeração segue a distância desde o começo da rua, então a estimativa costuma errar por poucos números). A Prefeitura publica os nomes em maiúsculas e sem acento; os acentos mais comuns são recolocados automaticamente e o nome original vai junto no arquivo .json. Ruas que só encostam na borda (menos de 5 m dentro) ficam de fora.</p>
+  <p>A lista pode ser copiada ou baixada em .txt (uma rua por linha, com a numeração do trecho quando a rua é cortada) ou num relatório .json com as ruas, a numeração, as médias de nota, crime, verde e comércio das quadras de 250 m cujo centro cai dentro da região, as estações e o comércio. Tudo é calculado no seu navegador; o polígono só sai dele se você copiar o link.</p>
 
   <h2>Meus imóveis e privacidade</h2>
   <p>Os imóveis que você adiciona ficam guardados só no seu navegador. Nada é enviado a servidor nenhum. Ao usar "Compartilhar lista", os imóveis vão dentro do próprio link; quem recebe o link vê os dados que você incluiu. A busca de endereços envia o texto digitado aos serviços Esri e Photon.</p>
