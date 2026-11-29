@@ -4,3 +4,7 @@ work/
 _site/
 __pycache__/
 *.pyc
+
+# web app build
+node_modules/
+dist/

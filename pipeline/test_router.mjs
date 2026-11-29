@@ -1,4 +1,4 @@
-// Runs router.js under Node against the built data and prints commute times to a destination.
+// Runs src/workers/router.js under Node against the built data and prints commute times to a destination.
 // Usage: node pipeline/test_router.mjs [lat,lon] [--check]
 //   data folder: $OMSP_OUT (default ./data); default destination: CGE-SP (Rua Barão de Tefé, 72)
 //   --check: exit 1 if known commutes look broken (used by the weekly update before publishing)
@@ -15,14 +15,14 @@ const replies = [];
 const sandbox = {
   self: { postMessage: (m) => replies.push(m) },
   fetch: async (url) => {
-    const buf = readData(String(url).replace(/^data\//, ""));
+    const buf = readData(String(url).replace(/^(.*\/)?data\//, ""));
     return { ok: true, json: async () => JSON.parse(buf), arrayBuffer: async () => buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength) };
   },
   __gunzip: (b) => gunzipSync(Buffer.from(b)),
-  performance, console, Math, Float32Array, Float64Array, Int32Array, Uint8Array, Uint16Array, Uint32Array, Infinity,
+  URL, performance, console, Math, Float32Array, Float64Array, Int32Array, Uint8Array, Uint16Array, Uint32Array, Infinity,
 };
 // the browser unzips with DecompressionStream; Node uses zlib
-const src = readFileSync(resolve(ROOT, "router.js"), "utf8").replace(
+const src = readFileSync(resolve(ROOT, "src/workers/router.js"), "utf8").replace(
   /const stream = new Blob\(\[buf\]\)[\s\S]*?return await new Response\(stream\)\.arrayBuffer\(\);/,
   "const out = __gunzip(buf); return out.buffer.slice(out.byteOffset, out.byteOffset + out.byteLength);");
 vm.createContext(sandbox);
@@ -33,7 +33,7 @@ const check = args.includes("--check");
 const [dlat, dlon] = (args.find((a) => /^-?\d/.test(a)) || "-23.5275,-46.6760").split(",").map(Number);
 const cells = JSON.parse(gunzipSync(readData("cells.json.gz")));
 const call = async (msg) => { replies.length = 0; await sandbox.self.onmessage({ data: msg }); return replies[0]; };
-const init = await call({ type: "init", cells: { i: cells.i, j: cells.j, grid: cells.grid } });
+const init = await call({ type: "init", base: "http://local/", cells: { i: cells.i, j: cells.j, grid: cells.grid } });
 if (init.type !== "ready") { console.error(init); process.exit(1); }
 
 const g = cells.grid;

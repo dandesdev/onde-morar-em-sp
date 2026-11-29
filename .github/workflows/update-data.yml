@@ -38,6 +38,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+          cache: npm
 
       # Inputs of the last successful run: if a source is down today, its previous data is reused.
       - name: Restore last good inputs
@@ -62,8 +63,11 @@ jobs:
             work/sources.json
           key: omsp-work-${{ github.run_id }}
 
-      - name: Assemble site
-        run: python -P pipeline/assemble.py _site --data data
+      - name: Build the web app and assemble the site
+        run: |
+          npm ci
+          npm run build
+          python -P pipeline/assemble.py _site --data data
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

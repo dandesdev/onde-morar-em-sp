@@ -1,6 +1,7 @@
 name: Publicar site
 
 # Code changes go live right away, reusing the data that is online now.
+# The app is built with Vite (npm run build -> dist/); assemble.py adds the data next to it.
 # (The data itself is rebuilt by "Atualizar dados".)
 on:
   push:
@@ -28,6 +29,12 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Build the web app (Vite)
+        run: npm ci && npm run build
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"

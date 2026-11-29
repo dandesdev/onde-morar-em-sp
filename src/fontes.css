@@ -1,0 +1,26 @@
+/* Fontes e método: a plain reading page (no React), same look as the app */
+@import "@fontsource-variable/geist";
+
+:root {
+  --page: #f9f9f7; --surface: #ffffff; --text: #171717; --text-2: #52514e; --muted: #737373;
+  --grid: #e5e5e5; --axis: #d4d4d4; --accent: #2a78d6;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; font-family: "Geist Variable", system-ui, sans-serif; color: var(--text); background: var(--page); }
+.doc { max-width: 760px; margin: 0 auto; padding: 20px 18px 60px; background: var(--surface); min-height: 100vh; line-height: 1.6; font-size: 15px; }
+.doc h1 { font-size: 26px; margin: 8px 0 4px; letter-spacing: -0.01em; }
+.doc h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-2); margin: 32px 0 8px; font-weight: 600; scroll-margin-top: 16px; }
+.doc ul { padding-left: 20px; }
+.doc li { margin: 6px 0; }
+.doc a { color: var(--accent); }
+.back { font-size: 14px; text-decoration: none; }
+.muted-p { color: var(--text-2); font-size: 13px; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--grid); border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th { text-align: left; font-weight: 600; color: var(--text-2); padding: 8px; border-bottom: 1px solid var(--axis); background: var(--surface); }
+td { padding: 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+td:first-child { font-weight: 600; width: 26%; }
+tr:last-child td { border-bottom: 0; }
+.warn { display: flex; gap: 8px; align-items: flex-start; background: #fff7e6; border: 1px solid #f3d38a; border-radius: 8px;
+  padding: 9px 11px; margin: 8px 0; font-size: 14px; line-height: 1.45; color: #3d3320; }
+@media (max-width: 600px) { .doc { padding: 14px 14px 48px; font-size: 14.5px; } td:first-child { width: 34%; } }

@@ -2,7 +2,8 @@
 
 Usage: python -P pipeline/update.py [--only build] [--skip ssp,osm,...]
 
-Steps: ssp (crime microdata), geosampa (city layers), ndvi (satellite), osm (OpenStreetMap), build, check.
+Steps: ssp (crime microdata), geosampa (city layers), ndvi (satellite), osm (OpenStreetMap), build (site data
+and street list), check.
 A source that fails keeps its previous files (restored from the CI cache) and the run goes on; the build and
 the checks must pass, otherwise the script exits non-zero and nothing is published.
 
@@ -128,6 +129,7 @@ def main():
     if "build" in wanted:
         print("== build", flush=True)
         py("build_site.py")
+        py("build_streets.py")
     if "check" in wanted:
         print("== check", flush=True)
         check()
@@ -146,6 +148,10 @@ def check():
     assert graph["nodes"] > 80000 and graph["edges"] > 500000, f"graph too small: {graph['nodes']} nodes"
     assert sum(cells["rob"]) > 0 and max(cells["ss"]) >= 50 and min(cells["ss"]) <= 10, "crime layer looks empty"
     assert sum(cells["arv"]) > 0 and sum(cells["nm"]) > 0, "trees or shops missing"
+    streets = json.loads((OUT / "streets/index.json").read_text(encoding="utf-8"))
+    assert streets["streets"] > 30000 and len(streets["tiles"]) > 80, f"street list too small: {streets['streets']}"
+    assert all((OUT / f"streets/{t}.json.gz").exists() for t in streets["tiles"]), "street tiles missing"
+    json.loads(gzip.decompress((OUT / "pois.json.gz").read_bytes()))  # strict JSON: no NaN
     last = date.fromisoformat(meta["crime_last"] + "-01")
     assert (date.today() - last).days < 200, f"crime data stops at {meta['crime_last']}"
     # routing sanity: known commutes to CGE-SP must stay plausible

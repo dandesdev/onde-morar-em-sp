@@ -382,7 +382,8 @@ def main():
     big_out["geometry"] = big_out.geometry.simplify(0.0001)
     write("bigroads", big_out.to_json(drop_id=True))
 
-    poi_out = [{"c": r["cat"], "n": r["name"], "x": round(p.x, 5), "y": round(p.y, 5)}
+    # unnamed POIs come through as NaN, which is not valid JSON: write null instead
+    poi_out = [{"c": r["cat"], "n": r["name"] if isinstance(r["name"], str) else None, "x": round(p.x, 5), "y": round(p.y, 5)}
                for (_, r), p in zip(pois.iterrows(), pois.to_crs(4326).geometry) if r["cat"] != "park"]
     feiras = gpd.read_file(B.RAW / "geosampa/equipamento_feira_livre.geojson")
     poi_out += [{"c": "feira", "n": f"Feira {str(r.nm_equipamento).title()} ({(r.tx_dia_funcionamento or '').title()})",
